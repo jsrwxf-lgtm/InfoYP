@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfoYP — Ingeniería Informática | Soluciones informáticas para tu día a día</title>
+  <meta name="description" content="InfoYP Ingeniería Informática: desarrollo de páginas web y apps, mantención y reparación de computadores y notebooks, impresoras, armado de equipos y soporte informático. Atención rápida y personalizada." />
+
+  <!-- Tipografía web limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos separada -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Encabezado principal -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="InfoYP Ingeniería Informática — Inicio">
+        <!-- Logotipo InfoYP fiel al flyer -->
+        <svg class="brand-logo" viewBox="0 0 256 74" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoYP Ingeniería Informática">
+          <defs>
+            <linearGradient id="ypSwooshOuter" x1="6" y1="6" x2="88" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#29B6F6" />
+              <stop offset="52%" stop-color="#0C6EC4" />
+              <stop offset="100%" stop-color="#062850" />
+            </linearGradient>
+            <linearGradient id="ypLetters" x1="168" y1="12" x2="255" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#19A6EA" />
+              <stop offset="100%" stop-color="#0A54A3" />
+            </linearGradient>
+          </defs>
+          <!-- Doble arco / swoosh -->
+          <path d="M98 11C72 2 35 4 17 26C3 43 13 66 43 68C58 69 68 66 76 62C47 68 20 57 25 36C30 16 62 6 98 11Z" fill="url(#ypSwooshOuter)" />
+          <path d="M84 14C61 10 35 16 28 34C23 48 34 61 56 62C39 59 31 48 35 35C41 20 62 14 84 14Z" fill="#062850" opacity="0.92" />
+          <!-- Texto Info -->
+          <text x="52" y="46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-style="italic" font-size="40" fill="#082342" letter-spacing="-1.5">Info</text>
+          <!-- Texto YP -->
+          <text x="132" y="46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-style="italic" font-size="41" fill="url(#ypLetters)" letter-spacing="-1">YP</text>
+          <!-- Subtítulo -->
+          <text x="72" y="63" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="8.2" fill="#1C395A" letter-spacing="2.1">INGENIERÍA INFORMÁTICA</text>
+        </svg>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#enfoque" class="nav-link">Cómo trabajamos</a>
+        <a href="#preguntas" class="nav-link">Preguntas</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20necesito%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm header-cta">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99s.74-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+          </svg>
+          WhatsApp
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero principal -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal is-visible">
+          <p class="hero-eyebrow">Tu tecnología en buenas manos</p>
+          <h1 class="hero-title">Soluciones informáticas <span>para tu día a día</span></h1>
+          <p class="hero-lead">
+            En InfoYP nos encargamos de la reparación y mantención de computadores, notebooks e impresoras, armado de equipos a medida y desarrollo de páginas web y aplicaciones. Trato directo, explicaciones claras y sin complicaciones.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99s.74-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+              </svg>
+              Escribir por WhatsApp
+            </a>
+            <a href="#servicios" class="btn btn-secondary">Ver servicios</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <strong>+56 9 7252 5539</strong>
+            </div>
+            <div class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Atención rápida y personalizada
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media reveal reveal-delay-1 is-visible">
+          <div class="hero-image-frame">
+            <img src="assets/servicio-tecnico.jpg" alt="Técnico realizando mantención preventiva a un notebook en mesa de trabajo" />
+            <div class="hero-caption">
+              <span class="hero-caption-text">Revisión cuidadosa de hardware y software</span>
+              <span class="hero-caption-tag">Diagnóstico claro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios (banda azul oscuro fiel al flyer, distribución 3 + 2) -->
+    <section class="section section-dark" id="servicios">
+      <div class="circuit-bg" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-label">Nuestros servicios</span>
+          <h2 class="section-title">Soporte técnico y desarrollo pensado en problemas reales</h2>
+          <p class="section-subtitle">
+            Ya sea un equipo que anda lento, una impresora que dejó de responder o el sitio web que necesita tu negocio, revisamos cada caso directamente contigo.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <!-- Servicio 1 -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+                <polyline points="9 8.5 7 10.5 9 12.5" />
+                <polyline points="15 8.5 17 10.5 15 12.5" />
+                <line x1="13" y1="7.5" x2="11" y2="13.5" />
+              </svg>
+            </div>
+            <h3 class="service-title">Desarrollo de páginas web y apps</h3>
+            <p class="service-desc">
+              Sitios claros, rápidos y adaptados a celular para mostrar tu emprendimiento o empresa, además de aplicaciones a medida.
+            </p>
+            <ul class="service-list">
+              <li>Landing pages y sitios corporativos</li>
+              <li>Aplicaciones web y herramientas internas</li>
+              <li>Diseño adaptable a teléfonos y escritorio</li>
+            </ul>
+            <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20consultar%20por%20Desarrollo%20de%20p%C3%A1ginas%20web%20y%20apps." target="_blank" rel="noopener noreferrer" class="service-action">
+              Consultar servicio
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="14" height="10" rx="1.5" />
+                <path d="M2 17h12" />
+                <circle cx="17.5" cy="16.5" r="3.5" />
+                <path d="M17.5 11.5v1.5M17.5 20v1.5M12.5 16.5H14M21 16.5h1.5" />
+              </svg>
+            </div>
+            <h3 class="service-title">Mantención &amp; reparación de computadores &amp; notebooks</h3>
+            <p class="service-desc">
+              Limpieza física, optimización del sistema y reparación de fallas para alargar la vida útil de tu equipo y recuperar velocidad.
+            </p>
+            <ul class="service-list">
+              <li>Limpieza interna y cambio de pasta térmica</li>
+              <li>Formateo, respaldo y reinstalación de sistema</li>
+              <li>Actualización de SSD y memoria RAM</li>
+            </ul>
+            <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20consultar%20por%20Mantenci%C3%B3n%20y%20reparaci%C3%B3n%20de%20computadores%20y%20notebooks." target="_blank" rel="noopener noreferrer" class="service-action">
+              Consultar servicio
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" rx="1" />
+              </svg>
+            </div>
+            <h3 class="service-title">Reparación &amp; mantenimiento de impresoras</h3>
+            <p class="service-desc">
+              Revisión de atascos, problemas de tinta o cabezales y errores de conexión para que vuelvas a imprimir sin interrupciones.
+            </p>
+            <ul class="service-list">
+              <li>Limpieza de cabezales y mantención preventiva</li>
+              <li>Solución de atascos y fallas de arrastre</li>
+              <li>Configuración en red local o Wi-Fi</li>
+            </ul>
+            <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20consultar%20por%20Reparaci%C3%B3n%20y%20mantenimiento%20de%20impresoras." target="_blank" rel="noopener noreferrer" class="service-action">
+              Consultar servicio
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Servicio 4 (ancho) -->
+          <article class="service-card service-card--wide reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="8" height="18" rx="1.5" />
+                <line x1="6" y1="7" x2="8" y2="7" />
+                <circle cx="7" cy="17" r="1" />
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l2.8-2.8a4 4 0 0 1-5.3 5.3l-3.6 3.6a2 2 0 1 1-2.8-2.8" />
+                <path d="M18 14v7" />
+              </svg>
+            </div>
+            <h3 class="service-title">Armado y configuración de equipos</h3>
+            <p class="service-desc">
+              Te ayudamos a elegir los componentes adecuados según tu uso y presupuesto —ya sea oficina, estudio o alto rendimiento— y entregamos el equipo armado, probado y listo para usar.
+            </p>
+            <ul class="service-list">
+              <li>Asesoría de compatibilidad de piezas y presupuesto</li>
+              <li>Ensamblaje ordenado y gestión de cables</li>
+              <li>Instalación de sistema operativo, drivers y programas básicos</li>
+            </ul>
+            <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20consultar%20por%20Armado%20y%20configuraci%C3%B3n%20de%20equipos." target="_blank" rel="noopener noreferrer" class="service-action">
+              Consultar servicio
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Servicio 5 (ancho) -->
+          <article class="service-card service-card--wide reveal reveal-delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+            <h3 class="service-title">Diagnóstico &amp; soporte informático</h3>
+            <p class="service-desc">
+              Cuando algo falla y no sabes exactamente qué es, realizamos una revisión ordenada para identificar la causa raíz antes de cambiar piezas o recomendar cualquier gasto innecesario.
+            </p>
+            <ul class="service-list">
+              <li>Detección de fallas de encendido, lentitud o pantallazos</li>
+              <li>Revisión de virus, malware y problemas de red</li>
+              <li>Orientación técnica clara para usuarios y pequeños negocios</li>
+            </ul>
+            <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20consultar%20por%20Diagn%C3%B3stico%20y%20soporte%20inform%C3%A1tico." target="_blank" rel="noopener noreferrer" class="service-action">
+              Consultar servicio
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enfoque / Sobre InfoYP -->
+    <section class="section" id="enfoque">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-photo">
+            <img src="assets/desarrollo-web.jpg" alt="Escritorio de desarrollo web y programación de InfoYP con monitores dobles" />
+          </div>
+        </div>
+
+        <div class="about-content reveal reveal-delay-1">
+          <span class="section-label">Nuestra forma de trabajar</span>
+          <h2 class="section-title">Tecnología explicada en simple y atención directa</h2>
+          <p>
+            Muchas veces llevar un equipo a revisar o pedir una página web termina siendo confuso. En <strong>InfoYP</strong> preferimos ir al grano: escuchamos qué necesitas, revisamos tu equipo o proyecto con calma y te explicamos las opciones reales en un lenguaje claro.
+          </p>
+          <p>
+            Atendemos consultas tanto de uso diario (hogar y estudio) como requerimientos para emprendedores y oficinas que necesitan mantener sus equipos funcionando y tener presencia digital confiable.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Trato directo por WhatsApp</h3>
+                <p>Sin centralitas ni tickets interminables: hablas directamente con quien revisa tu equipo o desarrolla tu web.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div>
+                <h3>Diagnóstico honesto antes de intervenir</h3>
+                <p>Te informamos qué encontramos y qué conviene hacer antes de realizar cualquier cambio o reparación.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Cuidado por el detalle</h3>
+                <p>Tanto en el armado limpio de un PC como en una web ordenada y rápida de cargar en cualquier pantalla.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso en 3 pasos -->
+    <section class="section section-ice">
+      <div class="container">
+        <header class="section-header section-header--center reveal">
+          <span class="section-label">Paso a paso</span>
+          <h2 class="section-title">¿Cómo coordinamos un servicio?</h2>
+          <p class="section-subtitle">Un proceso simple desde el primer mensaje hasta que tu equipo o proyecto está listo.</p>
+        </header>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <span class="step-number">1</span>
+            <h3>Cuéntanos qué necesitas</h3>
+            <p>Escríbenos por WhatsApp indicando la falla de tu computador o impresora, o el tipo de página web o equipo que buscas.</p>
+          </div>
+          <div class="step-card reveal reveal-delay-1">
+            <span class="step-number">2</span>
+            <h3>Diagnóstico y cotización</h3>
+            <p>Evaluamos el caso y te entregamos un detalle claro de la solución recomendada, tiempos estimados y valor antes de avanzar.</p>
+          </div>
+          <div class="step-card reveal reveal-delay-2">
+            <span class="step-number">3</span>
+            <h3>Ejecución y entrega</h3>
+            <p>Realizamos el trabajo, probamos que todo funcione correctamente y te damos recomendaciones para cuidar tu equipo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="section" id="preguntas">
+      <div class="container">
+        <header class="section-header section-header--center reveal">
+          <span class="section-label">Preguntas frecuentes</span>
+          <h2 class="section-title">Resolvemos dudas comunes</h2>
+          <p class="section-subtitle">Si tu consulta no aparece aquí, escríbenos directamente al WhatsApp.</p>
+        </header>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>¿Cómo puedo cotizar una reparación o un desarrollo web?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Envíanos un mensaje por WhatsApp al +56 9 7252 5539 o usa el formulario de abajo. Si es un equipo, ayuda mucho indicar la marca, modelo y qué problema notas; si es una página web, cuéntanos brevemente de qué trata tu negocio o idea.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>¿Trabajan tanto con notebooks como con computadores de escritorio?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Sí, realizamos mantención preventiva, limpieza interna, formateo, respaldo de archivos, cambio de SSD/RAM y diagnóstico de fallas tanto en notebooks como en PC de escritorio.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>¿Qué incluye el armado de un computador?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Te asesoramos en la elección de piezas compatibles según tu uso, hacemos el ensamblaje con ordenamiento de cables, configuramos la BIOS, instalamos sistema operativo y controladores, y probamos estabilidad antes de entregártelo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>¿Revisan impresoras con problemas de tinta o atasco de papel?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Sí. Hacemos mantención y reparación de impresoras, limpieza de cabezales, solución de atascos, revisión de rodillos y configuración de red o Wi-Fi para que imprimas desde tus equipos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto directo + QR real del flyer -->
+    <section class="contact-section" id="contacto">
+      <div class="circuit-bg" aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="section-label" style="color: var(--cyan-400);">Contacto directo</span>
+          <h2 class="section-title" style="color: var(--white);">Escríbenos al WhatsApp</h2>
+          <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="contact-phone-link">
+            +56 9 7252 5539
+          </a>
+          <p class="contact-tagline">Atención rápida y personalizada · Respuesta directa para cotizaciones y soporte.</p>
+
+          <div class="contact-quick-actions">
+            <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              Abrir chat en WhatsApp
+            </a>
+            <button type="button" class="btn btn-outline-light" id="copyPhoneBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Copiar número
+            </button>
+          </div>
+
+          <!-- Compositor rápido de consulta -->
+          <form class="quick-form" id="quickWhatsappForm">
+            <p class="quick-form-title">Prepara tu consulta en un paso</p>
+            <div class="form-field">
+              <label for="serviceSelect">¿Qué servicio necesitas?</label>
+              <select id="serviceSelect" name="service">
+                <option value="Desarrollo de páginas web y apps">Desarrollo de páginas web y apps</option>
+                <option value="Mantención & reparación de computadores & notebooks">Mantención &amp; reparación de computadores &amp; notebooks</option>
+                <option value="Reparación & mantenimiento de impresoras">Reparación &amp; mantenimiento de impresoras</option>
+                <option value="Armado y configuración de equipos">Armado y configuración de equipos</option>
+                <option value="Diagnóstico & soporte informático">Diagnóstico &amp; soporte informático</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="messageInput">Cuéntanos brevemente (opcional)</label>
+              <textarea id="messageInput" name="message" placeholder="Ej: Mi notebook está lento al encender, es un HP..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+              Enviar mensaje por WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <aside class="qr-card reveal reveal-delay-1" aria-label="Código QR de WhatsApp de InfoYP">
+          <div class="qr-image-wrap">
+            <img src="assets/whatsapp-qr.png" alt="Código QR oficial para escribir a InfoYP por WhatsApp" />
+          </div>
+          <div>
+            <h3>Escanea el QR</h3>
+            <p>Apunta con la cámara de tu teléfono para abrir directamente el chat con InfoYP en WhatsApp.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#inicio" class="brand-link" aria-label="InfoYP Ingeniería Informática">
+        <svg class="brand-logo brand-logo--footer" viewBox="0 0 256 74" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoYP Ingeniería Informática">
+          <defs>
+            <linearGradient id="ypSwooshFooter" x1="6" y1="6" x2="88" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#0C6EC4" />
+            </linearGradient>
+            <linearGradient id="ypLettersFooter" x1="168" y1="12" x2="255" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#0F88D6" />
+            </linearGradient>
+          </defs>
+          <path d="M98 11C72 2 35 4 17 26C3 43 13 66 43 68C58 69 68 66 76 62C47 68 20 57 25 36C30 16 62 6 98 11Z" fill="url(#ypSwooshFooter)" />
+          <path d="M84 14C61 10 35 16 28 34C23 48 34 61 56 62C39 59 31 48 35 35C41 20 62 14 84 14Z" fill="#0B305B" />
+          <text x="52" y="46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-style="italic" font-size="40" fill="#FFFFFF" letter-spacing="-1.5">Info</text>
+          <text x="132" y="46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-style="italic" font-size="41" fill="url(#ypLettersFooter)" letter-spacing="-1">YP</text>
+          <text x="72" y="63" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="8.2" fill="#B6C7DB" letter-spacing="2.1">INGENIERÍA INFORMÁTICA</text>
+        </svg>
+      </a>
+
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#enfoque">Cómo trabajamos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 InfoYP Ingeniería Informática</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/56972525539?text=Hola%20InfoYP%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="wa-float" id="waFloat" aria-label="Escribir a InfoYP por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99s.74-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+    </svg>
+  </a>
+
+  <!-- Toast de notificaciones -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Script separado -->
+  <script src="script.js"></script>
+</body>
+</html>
