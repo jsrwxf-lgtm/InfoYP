@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InfoYP — Ingeniería Informática | Soluciones informáticas para tu día a día</title>
   <meta name="description" content="InfoYP Ingeniería Informática: desarrollo de páginas web y apps, mantención y reparación de computadores y notebooks, impresoras, armado de equipos y soporte informático. Atención rápida y personalizada." />
+  <meta name="theme-color" content="#07203f" />
+  <link rel="canonical" href="https://jsrwxf-lgtm.github.io/InfoYP/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:site_name" content="InfoYP Ingeniería Informática" />
+  <meta property="og:title" content="InfoYP — Ingeniería Informática" />
+  <meta property="og:description" content="Soporte técnico, reparación de equipos y desarrollo web con atención directa y explicaciones claras." />
+  <meta property="og:url" content="https://jsrwxf-lgtm.github.io/InfoYP/" />
+  <meta property="og:image" content="https://jsrwxf-lgtm.github.io/InfoYP/assets/servicio-tecnico.jpg" />
+  <meta property="og:image:width" content="1344" />
+  <meta property="og:image:height" content="756" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Tipografía web limpia -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +58,7 @@
       </a>
 
       <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
-        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#inicio" class="nav-link active" aria-current="location">Inicio</a>
         <a href="#servicios" class="nav-link">Servicios</a>
         <a href="#enfoque" class="nav-link">Cómo trabajamos</a>
         <a href="#preguntas" class="nav-link">Preguntas</a>
@@ -112,7 +124,7 @@
 
         <div class="hero-media reveal reveal-delay-1 is-visible">
           <div class="hero-image-frame">
-            <img src="assets/servicio-tecnico.jpg" alt="Técnico realizando mantención preventiva a un notebook en mesa de trabajo" />
+            <img src="assets/servicio-tecnico.jpg" alt="Técnico realizando mantención preventiva a un notebook en mesa de trabajo" width="1344" height="756" fetchpriority="high" decoding="async" />
             <div class="hero-caption">
               <span class="hero-caption-text">Revisión cuidadosa de hardware y software</span>
               <span class="hero-caption-tag">Diagnóstico claro</span>
@@ -267,7 +279,7 @@
       <div class="container about-grid">
         <div class="about-media reveal">
           <div class="about-photo">
-            <img src="assets/desarrollo-web.jpg" alt="Escritorio de desarrollo web y programación de InfoYP con monitores dobles" />
+            <img src="assets/desarrollo-web.jpg" alt="Escritorio de desarrollo web y programación de InfoYP con monitores dobles" width="1152" height="864" loading="lazy" decoding="async" />
           </div>
         </div>
 
@@ -363,13 +375,13 @@
 
         <div class="faq-list reveal">
           <div class="faq-item open">
-            <button class="faq-trigger" type="button" aria-expanded="true">
+            <button class="faq-trigger" id="faq-trigger-1" type="button" aria-expanded="true" aria-controls="faq-panel-1">
               <span>¿Cómo puedo cotizar una reparación o un desarrollo web?</span>
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-panel-1" aria-labelledby="faq-trigger-1" aria-hidden="false">
               <div class="faq-panel-inner">
                 <p>Envíanos un mensaje por WhatsApp al +56 9 7252 5539 o usa el formulario de abajo. Si es un equipo, ayuda mucho indicar la marca, modelo y qué problema notas; si es una página web, cuéntanos brevemente de qué trata tu negocio o idea.</p>
               </div>
@@ -377,13 +389,13 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" id="faq-trigger-2" type="button" aria-expanded="false" aria-controls="faq-panel-2">
               <span>¿Trabajan tanto con notebooks como con computadores de escritorio?</span>
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-panel-2" aria-labelledby="faq-trigger-2" aria-hidden="true">
               <div class="faq-panel-inner">
                 <p>Sí, realizamos mantención preventiva, limpieza interna, formateo, respaldo de archivos, cambio de SSD/RAM y diagnóstico de fallas tanto en notebooks como en PC de escritorio.</p>
               </div>
@@ -391,13 +403,13 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" id="faq-trigger-3" type="button" aria-expanded="false" aria-controls="faq-panel-3">
               <span>¿Qué incluye el armado de un computador?</span>
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-panel-3" aria-labelledby="faq-trigger-3" aria-hidden="true">
               <div class="faq-panel-inner">
                 <p>Te asesoramos en la elección de piezas compatibles según tu uso, hacemos el ensamblaje con ordenamiento de cables, configuramos la BIOS, instalamos sistema operativo y controladores, y probamos estabilidad antes de entregártelo.</p>
               </div>
@@ -405,13 +417,13 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
+            <button class="faq-trigger" id="faq-trigger-4" type="button" aria-expanded="false" aria-controls="faq-panel-4">
               <span>¿Revisan impresoras con problemas de tinta o atasco de papel?</span>
               <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-panel-4" aria-labelledby="faq-trigger-4" aria-hidden="true">
               <div class="faq-panel-inner">
                 <p>Sí. Hacemos mantención y reparación de impresoras, limpieza de cabezales, solución de atascos, revisión de rodillos y configuración de red o Wi-Fi para que imprimas desde tus equipos.</p>
               </div>
@@ -471,7 +483,7 @@
 
         <aside class="qr-card reveal reveal-delay-1" aria-label="Código QR de WhatsApp de InfoYP">
           <div class="qr-image-wrap">
-            <img src="assets/whatsapp-qr.png" alt="Código QR oficial para escribir a InfoYP por WhatsApp" />
+            <img src="assets/whatsapp-qr.png" alt="Código QR oficial para escribir a InfoYP por WhatsApp" width="129" height="130" loading="lazy" decoding="async" />
           </div>
           <div>
             <h3>Escanea el QR</h3>

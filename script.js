@@ -1,6 +1,8 @@
 /**
  * InfoYP Ingeniería Informática — Interacciones y transiciones
  */
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "56972525539";
   const header = document.getElementById("siteHeader");
@@ -40,6 +42,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Menú móvil
   if (menuToggle && navMenu) {
+    const closeMenu = () => {
+      navMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú");
+    };
+
     menuToggle.addEventListener("click", () => {
       const isOpen = navMenu.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -47,11 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        navMenu.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menú");
-      });
+      link.addEventListener("click", closeMenu);
     });
 
     document.addEventListener("click", (event) => {
@@ -60,9 +64,14 @@ document.addEventListener("DOMContentLoaded", () => {
         !navMenu.contains(event.target) &&
         !menuToggle.contains(event.target)
       ) {
-        navMenu.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menú");
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navMenu.classList.contains("open")) {
+        closeMenu();
+        menuToggle.focus();
       }
     });
   }
@@ -77,7 +86,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const id = entry.target.getAttribute("id");
             navLinks.forEach((link) => {
               const href = link.getAttribute("href");
-              link.classList.toggle("active", href === `#${id}`);
+              const isActive = href === `#${id}`;
+              link.classList.toggle("active", isActive);
+              if (isActive) {
+                link.setAttribute("aria-current", "location");
+              } else {
+                link.removeAttribute("aria-current");
+              }
             });
           }
         });
@@ -116,10 +131,14 @@ document.addEventListener("DOMContentLoaded", () => {
         other.classList.remove("open");
         const otherTrigger = other.querySelector(".faq-trigger");
         if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+        const otherPanel = other.querySelector(".faq-panel");
+        if (otherPanel) otherPanel.setAttribute("aria-hidden", "true");
       });
       if (!wasOpen) {
         item.classList.add("open");
         trigger.setAttribute("aria-expanded", "true");
+        const panel = item.querySelector(".faq-panel");
+        if (panel) panel.setAttribute("aria-hidden", "false");
       }
     });
   });
