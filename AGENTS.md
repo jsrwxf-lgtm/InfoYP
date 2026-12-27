@@ -1,10 +1,10 @@
-# AGENTS.md — InfoYP (Web Estática — Ejecución Secuencial v11)
+# AGENTS.md — InfoYP (Web Estática — Ejecución Secuencial v12)
 
 Reglas globales de ejecución **100% secuencial** para **OpenCode** en **InfoYP**.
 
-## Motores IA
-- **Codificación y Auditoría (`02a`, `02b`, `02c`, `03`):** `ollama/freehuntx/qwen3-coder:8b`
-- **Orquestación, QA, DevOps y Docs (`01`, `04a`, `04b`, `05`, `06`):** `ollama/nemotron-3.5-bolt:e4b`
+## Motor IA Único
+- **Todos los agentes (`01` → `06`):** `ollama/gemma4:12b`
+  *(Sin cambios de modelo ni expulsión de VRAM/RAM entre pasos).*
 
 ## Reglas de Ejecución
 1. **Concurrencia 1 (`max_concurrent_subagents: 1`):** Nunca ejecutar dos agentes en paralelo ni usar worktrees paralelos. Todo ocurre en la rama `dev`.
