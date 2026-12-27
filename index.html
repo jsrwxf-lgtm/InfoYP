@@ -26,10 +26,18 @@
   <!-- Hoja de estilos separada -->
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="dark-mode">
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+  </script>
+
 
   <!-- Encabezado principal -->
   <header class="site-header" id="siteHeader">
+  <button id="theme-toggle">🌙</button>
+
     <div class="container header-inner">
       <a href="#inicio" class="brand-link" aria-label="InfoYP Ingeniería Informática — Inicio">
         <svg class="brand-logo" viewBox="0 0 256 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

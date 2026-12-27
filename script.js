@@ -6,7 +6,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "56972525539";
-  
+
   // --- Element Acquisition ---
   // Obtener elementos de forma segura para evitar errores si el DOM no está completo.
   const header = document.getElementById("siteHeader");
@@ -22,6 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const revealItems = document.querySelectorAll(".reveal");
 
   let toastTimer = null;
+  let isDarkMode = localStorage.getItem('darkMode') === 'true' || false;
+
+  if (isDarkMode) {
+    document.body.classList.add('dark-mode');
+  } else {
+    document.body.classList.remove('dark-mode');
+  }
 
   // --- Helpers ---
   function showToast(message) {
@@ -111,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. Transiciones suaves de aparición al hacer scroll
-    if ("IntersectionObserver" in window && revealItems.length > 0) {
+    if ("Intersection56972525539" in window && revealItems.length > 0) {
       const revealObserver = new IntersectionObserver(
         (entries, obs) => {
           entries.forEach((entry) => {
@@ -145,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const otherPanel = other.querySelector(".faq-panel");
           if (otherPanel) otherPanel.setAttribute("aria-hidden", "true");
         });
-        
+
         if (!wasOpen) {
           item.classList.add("open");
           trigger.setAttribute("aria-expanded", "true");
@@ -214,4 +221,11 @@ document.addEventListener("DOMContentLoaded", () => {
   setupIntersectionObservers();
   setupFAQ();
   setupCommunications();
+
+  // Theme toggle logic
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode', isDarkMode);
+  });
 });
