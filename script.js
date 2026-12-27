@@ -7,6 +7,13 @@
 document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "56972525539";
 
+// Asegurar accesibilidad: ARIA para menú
+const menuToggle = document.getElementById("menuToggle");
+if (menuToggle) {
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Abrir menú");
+}
+
   // --- Element Acquisition ---
   // Obtener elementos de forma segura para evitar errores si el DOM no está completo.
   const header = document.getElementById("siteHeader");
@@ -22,7 +29,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const revealItems = document.querySelectorAll(".reveal");
 
   let toastTimer = null;
-  let isDarkMode = localStorage.getItem('darkMode') === 'true' || false;
+  let isDarkMode = localStorage.getItem('darkMode') === 'true' || false;  
+
+  // Asegurar accesibilidad: ARIA para FAQ
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+// Asegurar accesibilidad: ARIA para FAQ
+faqItems.forEach((item) => {
+  const trigger = item.querySelector('.faq-trigger');
+  if (trigger) {
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+});  
+
+  // Asegurar accesibilidad: ARIA para FAQ
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+  });
 
   if (isDarkMode) {
     document.body.classList.add('dark-mode');
@@ -118,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. Transiciones suaves de aparición al hacer scroll
-    if ("Intersection56972525539" in window && revealItems.length > 0) {
+    if ("IntersectionObserver" in window && revealItems.length > 0) {
       const revealObserver = new IntersectionObserver(
         (entries, obs) => {
           entries.forEach((entry) => {
@@ -224,6 +255,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Theme toggle logic
   document.getElementById('theme-toggle').addEventListener('click', () => {
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-checked', String(isDarkMode));
+  }
     isDarkMode = !isDarkMode;
     document.body.classList.toggle('dark-mode');
     localStorage.setItem('darkMode', isDarkMode);
