@@ -578,7 +578,7 @@ h4 {
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-md);
   padding: 28px 26px;
-  transition: transform 0.3s var(--ease-out),
+  transition: transform 0.28s var(--ease-out),
               background-color 0.3s var(--ease-smooth),
               border-color 0.3s var(--ease-smooth),
               box-shadow 0.3s var(--ease-smooth);
