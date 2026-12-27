@@ -1,9 +1,9 @@
-# AGENTS.md — InfoYP (Web Estática — Ejecución Secuencial v8)
+# AGENTS.md — InfoYP (Web Estática — Ejecución Secuencial v10)
 
 Instrucciones globales de ejecución **100% secuencial** para **OpenCode** en el proyecto **InfoYP**, con **recuperación controlada ante fallos de invocación** (sin bloqueo `SINGLE-SHOT` rígido si una llamada falla o queda incompleta).
 
 ## Asignación de Motores IA
-- **Codificación y Auditoría de Código (`02a`, `02b`, `02c`, `03`):** `ollama/freehuntx/qwen-coder:8b`
+- **Codificación y Auditoría de Código (`02a`, `02b`, `02c`, `03`):** `freehuntx/qwen3-coder:8b`
 - **Orquestación, QA, DevOps y Docs (`01`, `04a`, `04b`, `05`, `06`):** `ollama/nemotron-3.5-bolt:e4b`
 
 ## Reglas de Ejecución Secuencial y Recuperación
