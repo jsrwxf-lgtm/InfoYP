@@ -1,24 +1,23 @@
-# AGENTS.md — InfoYP v14 (Role-Swap Único)
+# InfoYP | Reglas permanentes
+Proyecto web HTML/CSS/JS. Solo rama dev. Proteger main, assets/, QR, numeros y enlaces wa.me/56972525539. Sin commit/push/merge/deploy sin autorizacion.
+Builder solo coordina y escribe handoffs. Para iniciar un subagente, usar la herramienta `subagent` sin `sessionID`. Nunca inventar identificadores de sesion. Un `Subagent session not found` es un ERROR, nunca un resultado exitoso. Solo resultados reales con evidencia permiten avanzar. Los hijos no escriben handoffs ni delegan. No eliminar secciones oscuras permanentes de marca al retirar el modo oscuro opcional. No declarar DONE sin implementacion y QA verificadas.
 
-## Motor y Modo
-- Agente único: `infoyp-operador-unico` (`ollama/gemma4:12b`). Sin subagentes, sin `task`, sin worktrees.
-- Rama: `dev` (merge a `main` solo en `ROL-05` tras QA).
-- Presupuesto VRAM: 11 GB GTX 1080 Ti (`16384` ctx con `q8_0` puede tocar RAM compartida; si hay lentitud/truncamiento, bajar a `8192`).
-
-## Rutas Canónicas (Planas, Sin Ambigüedad)
-- Roles: `.opencode/roles/ROL-XX.md`
-- Handoffs: `.opencode/handoffs/ROL-XX.md`
-- Bitácora: `.opencode/BITACORA.md`
-- Código: `index.html`, `styles.css`, `script.js`, `README.md`
-- Assets intocables: `assets/desarrollo-web.jpg`, `assets/servicio-tecnico.jpg`, `assets/whatsapp-qr.svg`
-- Contacto congelado: WhatsApp `56972525539` (`+56 9 7252 5539`)
-
-## Orden Estricto (1 Rol Activo a la Vez)
-`ROL-01` → `ROL-02A` → `ROL-02B` → `ROL-02C` → `ROL-03` → `ROL-04A` → `ROL-04B` → `ROL-05` → `ROL-06`
-
-## Reglas de Ejecución y Gate
-1. **Precondición:** Leer `.opencode/handoffs/<ROL_PREVIO>.md`; exigir `Locked: true` y estado terminal (`READY`, `PASS`, `PASS_WITH_WARNINGS`).
-2. **Idempotencia:** Si el handoff del rol actual ya tiene `Locked: true` y estado terminal para el mismo `Task-ID` + `Run-ID`, saltar al siguiente.
-3. **Anti-truncamiento (`gemma4:12b`):** Prohibido `write` completo sobre archivos existentes. Solo `edit` en bloques de 3–15 líneas (~600 chars máx. por llamada), un parche por turno.
-4. **Reintentos:** Máx. 3 (`Attempt 1/3`..`3/3`) ante timeout, red/Ollama o `stop reason: length` achicando el parche. Si es `BLOCKED` funcional/técnico, detener y reportar.
-5. **Cierre:** Escribir `.opencode/handoffs/ROL-XX.md` con `Locked: true` e imprimir `FINAL_HANDOFF_WRITTEN: true`.
+## Sincronización multiagente
+builder es el único coordinador del pipeline.
+1. Solo un subagente dependiente activo por tarea.
+2. No iniciar otra etapa mientras exista PENDING_SESSION.
+3. No inventar sessionID ni incluirlo en delegaciones nuevas.
+4. state=completed no equivale a PASS.
+5. IN_PROGRESS no permite avanzar.
+6. PASS requiere evidencia verificable.
+7. TASK_ID y RUN_ID son inmutables.
+8. FAIL y BLOCKED detienen etapas dependientes.
+9. Después de PASS válido, continuar automáticamente.
+10. Los subagentes no modifican handoffs.
+11. builder no modifica código fuente.
+12. No declarar DONE sin SECURITY y QA satisfactorios.
+13. Tras compactación, recuperar el estado desde el handoff.
+14. No realizar commit, push, merge ni despliegues automáticos.
+15. verificar siempre para los subagentes los permisos de edicion de los archivos antes de redactar promt.
+16. debes seguir estrictamente las reglas de agentes y subagentes, no se permite improvisar.
+17. un subagente solo se deve de invocar para modificar el archivo solicitado, si es mas de un archivo a editar realizar el proceso de manera secuencial con otro agente adecuado.

@@ -29,7 +29,6 @@ if (menuToggle) {
   const revealItems = document.querySelectorAll(".reveal");
 
   let toastTimer = null;
-  let isDarkMode = localStorage.getItem('darkMode') === 'true' || false;  
 
   // Asegurar accesibilidad: ARIA para FAQ
   faqItems.forEach((item) => {
@@ -39,27 +38,6 @@ if (menuToggle) {
     }
   });
 
-// Asegurar accesibilidad: ARIA para FAQ
-faqItems.forEach((item) => {
-  const trigger = item.querySelector('.faq-trigger');
-  if (trigger) {
-    trigger.setAttribute('aria-expanded', 'false');
-  }
-});  
-
-  // Asegurar accesibilidad: ARIA para FAQ
-  faqItems.forEach((item) => {
-    const trigger = item.querySelector('.faq-trigger');
-    if (trigger) {
-      trigger.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  if (isDarkMode) {
-    document.body.classList.add('dark-mode');
-  } else {
-    document.body.classList.remove('dark-mode');
-  }
 
   // --- Helpers ---
   function showToast(message) {
@@ -252,15 +230,4 @@ faqItems.forEach((item) => {
   setupIntersectionObservers();
   setupFAQ();
   setupCommunications();
-
-  // Theme toggle logic
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-  const toggle = document.getElementById('theme-toggle');
-  if (toggle) {
-    toggle.setAttribute('aria-checked', String(isDarkMode));
-  }
-    isDarkMode = !isDarkMode;
-    document.body.classList.toggle('dark-mode');
-    localStorage.setItem('darkMode', isDarkMode);
-  });
 });
