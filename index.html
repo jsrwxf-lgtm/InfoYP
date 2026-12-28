@@ -534,6 +534,382 @@
   <!-- Toast de notificaciones -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Animaciones CSS adicionales (fade-in, hover effects, ripple) -->
+  <style>
+    /* Animaciones dinámicas mejoradas */
+    
+    /* Fade-in escalonado para elementos reveal */
+    .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), 
+                   transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Hover effects dinámicos para navegación */
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%) scaleX(0);
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan-neon), transparent);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                   transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .nav-link:hover::before {
+      width: 8px;
+      transform: translateY(-50%) scaleX(1);
+    }
+    
+    /* Hover ripple effect para tarjetas de servicio */
+    .service-card {
+      position: relative;
+      overflow: visible;
+    }
+    
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 3px;
+      background: radial-gradient(
+        circle at center,
+        transparent 40%,
+        rgba(0, 245, 255, 0.15) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    
+    .service-card:hover::after {
+      opacity: 1;
+      animation: card-glow 2s ease-in-out infinite;
+    }
+    
+    @keyframes card-glow {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    
+    /* Efecto parallax sutil para imágenes */
+    .hero-image-frame,
+    .about-photo img {
+      will-change: transform;
+    }
+    
+    .hero-image-frame:hover {
+      transform: scale(1.02) rotate(0deg);
+      box-shadow: 0 24px 56px rgba(6, 40, 80, 0.2), 
+                   0 0 40px rgba(0, 245, 255, 0.15);
+    }
+    
+    /* Animación de pulso para botones */
+    .btn:active {
+      animation: btn-press 0.1s ease;
+    }
+    
+    @keyframes btn-press {
+      0% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(0.98); }
+    }
+    
+    /* Animación de entrada con stagger para elementos grids */
+    .services-grid > *:not(:first-child) {
+      animation: stagger-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    
+    @keyframes stagger-in {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Scroll-triggered animations */
+    .scroll-animate {
+      will-change: opacity, transform;
+    }
+    
+    /* Hover effects para FAQ items */
+    .faq-item {
+      transition: background-color 0.3s ease;
+    }
+    
+    .faq-item:hover {
+      background-color: rgba(21, 110, 196, 0.08);
+    }
+    
+    /* Parallax sutil en contacto */
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 245, 255, 0.03),
+        transparent 40%
+      );
+      pointer-events: none;
+    }
+    
+    /* Animación de entrada para QR card */
+    .qr-card {
+      animation: qr-float 6s ease-in-out infinite;
+    }
+    
+    @keyframes qr-float {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-4px); }
+      75% { transform: translateY(3px); }
+    }
+    
+    /* Hover effect para footer links */
+    .site-footer .footer-links a {
+      position: relative;
+    }
+    
+    .site-footer .footer-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--cyan-neon);
+      transition: width 0.3s ease;
+    }
+    
+    .site-footer .footer-links a:hover::after {
+      width: 100%;
+    }
+    
+    /* Efecto glow en navegación header */
+    .header-inner {
+      position: relative;
+    }
+    
+    .header-inner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 150%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 245, 255, 0.3),
+        transparent
+      );
+      animation: header-shine 6s ease-in-out infinite;
+    }
+    
+    @keyframes header-shine {
+      0% { left: -100%; }
+      50% { left: 100%; }
+      100% { left: 100%; }
+    }
+    
+    /* Transiciones suaves para inputs */
+    .form-field select,
+    .form-field textarea {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .form-field select:focus + label,
+    .form-field textarea:focus + label {
+      color: var(--cyan-neon);
+    }
+    
+    /* Animación de entrada para step cards */
+    .step-card {
+      animation: step-fade-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+      animation-delay: var(--step-delay, 0s);
+    }
+    
+    @keyframes step-fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Hover effect para pillar items */
+    .pillar-item {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .pillar-item:hover {
+      transform: translateX(8px);
+    }
+
+    /* Ripple effect para todos los botones */
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.6s ease-out;
+      pointer-events: none;
+    }
+    
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Animación parallax sutil para el hero */
+    .hero-grid {
+      perspective: 1200px;
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-image-frame {
+        transform: translateZ(0);
+      }
+    }
+  </style>
+
+  <!-- Script de animaciones adicionales integrado en el HTML -->
+  <script>
+    (function() {
+      'use strict';
+      
+      // --- Intersection Observer para reveal animations ---
+      document.addEventListener('DOMContentLoaded', function() {
+        const revealElements = document.querySelectorAll('.reveal:not(.is-visible)');
+        
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+                
+                // Añadir efecto stagger basado en el orden de aparición
+                const delayIndex = Array.from(revealElements)
+                  .indexOf(entry.target);
+                entry.target.style.transitionDelay = `${delayIndex * 0.05}s`;
+              }
+            });
+          }, {
+            rootMargin: '0px',
+            threshold: 0.1
+          });
+          
+          revealElements.forEach(el => observer.observe(el));
+        } else {
+          // Fallback: mostrar todos inmediatamente
+          revealElements.forEach(el => el.classList.add('is-visible'));
+        }
+        
+        // --- Add stagger delays a step cards ---
+        const stepCards = document.querySelectorAll('.step-card');
+        stepCards.forEach((card, index) => {
+          card.style.animationDelay = `${index * 0.15}s`;
+          
+          // Animación de entrada escalonada para cada tarjeta de paso
+          if (!card.classList.contains('is-visible')) {
+            const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.style.opacity = '1';
+                  entry.target.style.transform = 'translateY(0)';
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.15 });
+            observer.observe(card);
+          } else {
+            // Resetear estilos si ya está visible
+            card.style.opacity = '';
+            card.style.transform = '';
+          }
+        });
+        
+        // --- Add stagger delays a service list items ---
+        const serviceLists = document.querySelectorAll('.service-list');
+        serviceLists.forEach(list => {
+          const items = list.querySelectorAll('li');
+          items.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.08}s`;
+          });
+        });
+        
+        // --- Smooth header background on scroll con CSS puro ---
+        const header = document.getElementById('siteHeader');
+        if (header) {
+          let lastScrollY = window.scrollY;
+          window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            if (currentScrollY > 10 && lastScrollY > currentScrollY) {
+              // Scroll hacia arriba - hacer fade out sutil
+              header.style.opacity = '0.95';
+            } else if (currentScrollY < lastScrollY - 10) {
+              // Scroll hacia abajo
+              header.style.opacity = '1';
+            }
+            lastScrollY = currentScrollY;
+          }, { passive: true });
+        }
+        
+        // --- Add entrance animation to FAQ panels ---
+        const faqPanels = document.querySelectorAll('.faq-panel-inner p');
+        faqPanels.forEach((panel, index) => {
+          panel.style.opacity = '0';
+          panel.style.transform = 'translateY(8px)';
+          panel.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+          
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting && !entry.target.hasAttribute('data-animated')) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                entry.target.setAttribute('data-animated', 'true');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.3 });
+          
+          observer.observe(panel);
+        });
+        
+      });
+    })();
+  </script>
+
   <!-- Script separado -->
   <script src="script.js"></script>
 </body>
